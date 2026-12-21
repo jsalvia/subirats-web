@@ -460,10 +460,15 @@ a { color: inherit; }
 
 .site-cap {
   background: var(--verd);
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 50;
+  left: 0;
+  right: 0;
+  z-index: 60;
 }
+
+/* La capçalera és fixed: reservem el seu espai perquè el contingut no hi passi a sota */
+body.interior { padding-top: 72px; }
 
 .site-cap__inner {
   max-width: 1080px;
@@ -655,6 +660,7 @@ a { color: inherit; }
 @media (max-width: 520px) {
   .site-cap__inner { padding: 12px 16px; gap: 10px; }
   .site-cap__marca img { width: 96px; }
+  body.interior { padding-top: 68px; }
   .nav { gap: 12px; }
   .nav a { font-size: .68rem; letter-spacing: .10em; }
 }
