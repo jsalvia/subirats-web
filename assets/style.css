@@ -1530,3 +1530,43 @@ a { color: inherit; }
     scroll-snap-align: start;
   }
 }
+
+/* ------------------------------------------- GALERIA DE L'ACTE (fotos) --- */
+
+.galeria-acte {
+  position: relative;
+  left: 50%;
+  width: min(100vw - 2 * var(--marge), 60rem);
+  transform: translateX(-50%);
+  margin: 2.2rem 0 2.4rem;
+}
+
+.galeria-acte__graella {
+  column-count: 3;
+  column-gap: 1cm;
+}
+
+.galeria-acte__foto {
+  break-inside: avoid;
+  margin: 0 0 1cm;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.galeria-acte__foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.galeria-acte figcaption {
+  margin-top: .2rem;
+  font-size: .78rem;
+  color: var(--gris);
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 700px) {
+  .galeria-acte__graella { column-count: 2; }
+}
