@@ -832,6 +832,8 @@ a { color: inherit; }
 
 .article__lead:last-of-type { margin-bottom: 2rem; }
 
+.prosa .cometes { color: var(--verd-text); }
+
 .prosa blockquote {
   margin: 1.7rem 0;
   padding: 0 0 0 1.1rem;
