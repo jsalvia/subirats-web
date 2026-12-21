@@ -220,11 +220,4 @@
     });
   });
 
-  /* ---------------------------------------- GALERIA (enllaços pendents) --- */
-  document.querySelectorAll(".galeria-caps__item[href='#']").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-    });
-  });
-
 })();
