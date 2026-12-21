@@ -59,7 +59,7 @@
 
   /* --------------------------------------------------- APARICIÓ SUAU --- */
   var reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var bloc = document.querySelector(".manifest__cos");
+  var bloc = document.querySelector(".manifest__cos, .videoresum__cos");
 
   if (bloc && !reduit && "IntersectionObserver" in window) {
     bloc.style.opacity = "0";

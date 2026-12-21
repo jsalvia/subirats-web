@@ -336,6 +336,45 @@ a { color: inherit; }
   text-wrap: balance;
 }
 
+/* ---------------------------------------------------------- VÍDEO RESUM --- */
+
+.videoresum {
+  background: var(--blanc);
+  padding: clamp(56px, 10vw, 130px) var(--marge) clamp(48px, 8vw, 110px);
+}
+
+.videoresum__cos {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.videoresum__titol {
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 5.4vw, 3.05rem);
+  line-height: 1.06;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.videoresum .video-nota { margin: 0 0 1.4rem; }
+
+.videoresum__enllac {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.videoresum__enllac a {
+  color: var(--verd-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.videoresum__enllac a:hover { color: var(--verd-fosc); }
+
 /* ------------------------------------------------------------------ PEU --- */
 
 .peu {
