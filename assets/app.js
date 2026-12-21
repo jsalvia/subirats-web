@@ -228,6 +228,7 @@
     var diapos = c.querySelectorAll(".carrussel-acte__diapo");
     var punts = c.querySelectorAll(".carrussel-acte__punt");
     var comptador = c.querySelector(".carrussel-acte__comptador");
+    var progres = c.querySelector(".carrussel-acte__progres-omplert");
     if (!diapos.length) return;
 
     function index() {
@@ -242,6 +243,7 @@
         else { p.removeAttribute("aria-current"); }
       });
       if (comptador) comptador.textContent = (i + 1) + " / " + diapos.length;
+      if (progres) progres.style.width = ((i + 1) / diapos.length * 100) + "%";
     }
 
     function vesA(i) {

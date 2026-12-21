@@ -1570,7 +1570,7 @@ a { color: inherit; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 8px;
 }
@@ -1623,34 +1623,27 @@ a { color: inherit; }
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-top: .8rem;
 }
 
-.carrussel-acte__punt {
-  width: 9px;
-  height: 9px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(15, 158, 85, .25);
-  cursor: pointer;
-  transition: transform .15s ease, background .15s ease;
+.carrussel-acte__progres {
+  width: min(240px, 55%);
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(15, 158, 85, .2);
+  overflow: hidden;
 }
 
-.carrussel-acte__punt[aria-current="true"] {
+.carrussel-acte__progres-omplert {
+  display: block;
+  width: 0;
+  height: 100%;
   background: var(--verd);
-  transform: scale(1.25);
-}
-
-.carrussel-acte__punt:focus-visible {
-  outline: 2px solid var(--verd);
-  outline-offset: 2px;
+  transition: width .2s ease;
 }
 
 .carrussel-acte__comptador {
-  margin-left: 6px;
   font-size: .78rem;
   color: var(--gris);
   font-variant-numeric: tabular-nums;
