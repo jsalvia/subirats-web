@@ -195,4 +195,29 @@
     });
   }
 
+  /* ------------------------------------------------------------ VÍDEO --- */
+  var videos = document.querySelectorAll(".video-nota");
+
+  videos.forEach(function (marc) {
+    var video = marc.querySelector("video");
+    var boto = marc.querySelector(".video-nota__play");
+    if (!video || !boto) return;
+
+    boto.addEventListener("click", function () {
+      video.play();
+    });
+
+    video.addEventListener("play", function () {
+      marc.classList.add("video-nota--reproduint");
+    });
+
+    video.addEventListener("pause", function () {
+      marc.classList.remove("video-nota--reproduint");
+    });
+
+    video.addEventListener("ended", function () {
+      marc.classList.remove("video-nota--reproduint");
+    });
+  });
+
 })();
