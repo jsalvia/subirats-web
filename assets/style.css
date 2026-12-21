@@ -339,7 +339,7 @@ a { color: inherit; }
 /* ---------------------------------------------------------- VÍDEO RESUM --- */
 
 .videoresum {
-  background: var(--blanc);
+  background: var(--verd);
   padding: clamp(48px, 8vw, 96px) var(--marge) clamp(40px, 6vw, 72px);
 }
 
@@ -349,6 +349,7 @@ a { color: inherit; }
 }
 
 .videoresum .video-nota { margin: 0; }
+.videoresum .video-nota video { box-shadow: 0 14px 44px rgba(0, 0, 0, .20); }
 
 .videoresum .video-nota figcaption {
   margin-top: .75rem;
@@ -358,15 +359,15 @@ a { color: inherit; }
 }
 
 .videoresum .video-nota figcaption a {
-  color: var(--gris);
+  color: rgba(255, 255, 255, .82);
   text-decoration: underline;
-  text-decoration-color: rgba(107, 122, 114, .45);
+  text-decoration-color: rgba(255, 255, 255, .38);
   text-underline-offset: 3px;
 }
 
 .videoresum .video-nota figcaption a:hover {
-  color: var(--verd-text);
-  text-decoration-color: currentColor;
+  color: #fff;
+  text-decoration-color: #fff;
 }
 
 /* ------------------------------------------------------------------ PEU --- */
