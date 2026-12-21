@@ -1531,9 +1531,9 @@ a { color: inherit; }
   }
 }
 
-/* ------------------------------------------- GALERIA DE L'ACTE (fotos) --- */
+/* ------------------------------------------------ CARRUSSEL DE L'ACTE --- */
 
-.galeria-acte {
+.carrussel-acte {
   position: relative;
   left: 50%;
   width: min(100vw - 2 * var(--marge), 60rem);
@@ -1541,26 +1541,123 @@ a { color: inherit; }
   margin: 2.2rem 0 2.4rem;
 }
 
-.galeria-acte__graella {
-  column-count: 3;
-  column-gap: 1cm;
-}
+.carrussel-acte__marc { position: relative; }
 
-.galeria-acte__foto {
-  break-inside: avoid;
-  margin: 0 0 1cm;
+.carrussel-acte__pista {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   border-radius: 8px;
-  overflow: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.galeria-acte__foto img {
+.carrussel-acte__pista::-webkit-scrollbar { display: none; }
+
+.carrussel-acte__pista:focus-visible {
+  outline: 3px solid var(--verd);
+  outline-offset: 3px;
+}
+
+.carrussel-acte__diapos { display: flex; }
+
+.carrussel-acte__diapo {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.carrussel-acte__diapo img {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.galeria-acte figcaption {
-  margin-top: .2rem;
+.carrussel-acte__boto {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .94);
+  color: var(--verd-fosc);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .3);
+  z-index: 2;
+}
+
+.carrussel-acte__boto::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  margin-left: -3px;
+}
+
+.carrussel-acte__boto--anterior { left: 12px; }
+
+.carrussel-acte__boto--seguent { right: 12px; }
+
+.carrussel-acte__boto--seguent::before {
+  transform: rotate(-135deg);
+  margin-left: 3px;
+}
+
+.carrussel-acte__boto:hover { background: #fff; }
+
+.carrussel-acte__boto:focus-visible {
+  outline: 3px solid var(--verd);
+  outline-offset: 3px;
+}
+
+.carrussel-acte__peu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: .8rem;
+}
+
+.carrussel-acte__punt {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 158, 85, .25);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.carrussel-acte__punt[aria-current="true"] {
+  background: var(--verd);
+  transform: scale(1.25);
+}
+
+.carrussel-acte__punt:focus-visible {
+  outline: 2px solid var(--verd);
+  outline-offset: 2px;
+}
+
+.carrussel-acte__comptador {
+  margin-left: 6px;
+  font-size: .78rem;
+  color: var(--gris);
+  font-variant-numeric: tabular-nums;
+}
+
+.carrussel-acte figcaption {
+  margin-top: .4rem;
   font-size: .78rem;
   color: var(--gris);
   text-align: center;
@@ -1568,5 +1665,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 700px) {
-  .galeria-acte__graella { column-count: 2; }
+  .carrussel-acte__boto { width: 38px; height: 38px; }
+  .carrussel-acte__boto--anterior { left: 8px; }
+  .carrussel-acte__boto--seguent { right: 8px; }
 }

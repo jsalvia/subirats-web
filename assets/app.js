@@ -220,4 +220,58 @@
     });
   });
 
+
+  /* ---------------------------------------------------- CARRUSSEL FOTOS --- */
+  document.querySelectorAll(".carrussel-acte").forEach(function (c) {
+    var pista = c.querySelector(".carrussel-acte__pista");
+    if (!pista) return;
+    var diapos = c.querySelectorAll(".carrussel-acte__diapo");
+    var punts = c.querySelectorAll(".carrussel-acte__punt");
+    var comptador = c.querySelector(".carrussel-acte__comptador");
+    if (!diapos.length) return;
+
+    function index() {
+      var w = pista.clientWidth || 1;
+      return Math.max(0, Math.min(diapos.length - 1, Math.round(pista.scrollLeft / w)));
+    }
+
+    function pinta() {
+      var i = index();
+      punts.forEach(function (p, j) {
+        if (j === i) { p.setAttribute("aria-current", "true"); }
+        else { p.removeAttribute("aria-current"); }
+      });
+      if (comptador) comptador.textContent = (i + 1) + " / " + diapos.length;
+    }
+
+    function vesA(i) {
+      i = Math.max(0, Math.min(diapos.length - 1, i));
+      pista.scrollTo({ left: i * pista.clientWidth, behavior: reduit ? "auto" : "smooth" });
+    }
+
+    c.querySelectorAll(".carrussel-acte__boto").forEach(function (b) {
+      b.addEventListener("click", function () {
+        vesA(index() + (parseInt(b.dataset.direccio, 10) || 1));
+      });
+    });
+
+    punts.forEach(function (p, j) {
+      p.addEventListener("click", function () { vesA(j); });
+    });
+
+    pista.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); vesA(index() - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); vesA(index() + 1); }
+    });
+
+    var temporitzador;
+    pista.addEventListener("scroll", function () {
+      window.clearTimeout(temporitzador);
+      temporitzador = window.setTimeout(pinta, 70);
+    });
+
+    window.addEventListener("resize", pinta);
+    pinta();
+  });
+
 })();
